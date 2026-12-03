@@ -1,0 +1,76 @@
+SMARTFISCAL MYPE | GUÍA DE EJECUCIÓN Y EXPOSICIÓN
+Windows · IntelliJ IDEA · JDK 21 · Spring Boot 3.5.7
+
+1. PREPARAR EL PROYECTO
+Extrae todo el ZIP a una carpeta local, por ejemplo C:\Proyectos.
+En IntelliJ usa File > Open y selecciona SmartFiscal-MYPE, la carpeta que
+contiene pom.xml. Si aparece la opción, ábrelo como proyecto Maven.
+En File > Project Structure > Project selecciona un JDK 21. Si te falta,
+usa Download JDK, versión 21. En Settings > Build Tools > Maven selecciona
+el Maven integrado (Bundled) y configura el Runner para usar el JDK del proyecto.
+Deja que IntelliJ descargue las dependencias con Internet la primera vez.
+
+2. COMPILAR Y COMPROBAR
+Abre View > Tool Windows > Maven. Si no ves el proyecto, haz clic derecho
+en pom.xml y elige Add as Maven Project. Recarga el proyecto en el panel Maven.
+En Lifecycle haz doble clic en verify. Espera BUILD SUCCESS y comprueba
+en la consola que se ejecutaron 7 pruebas, con 0 fallos y 0 errores.
+En target/surefire-reports están los resultados de ambas clases de pruebas.
+En target/site/jacoco/index.html puedes ver la cobertura obtenida en tu equipo.
+Conserva la carpeta target para la demostración.
+
+3. INICIAR LA APLICACIÓN
+En IntelliJ abre src/main/java/com/facturafacil/facturafacil/
+FacturafacilApplication.java. Pulsa el triángulo verde al lado de main.
+Espera el mensaje Started FacturafacilApplication y abre en el navegador
+http://localhost:8080 . Mantén el proceso activo mientras presentas.
+En la primera ejecución se crean la base H2 y los catálogos de ejemplo.
+
+Segundo arranque: después de verify también puedes ejecutar INICIAR_DEMO.bat
+desde la carpeta del proyecto si Windows tiene Java 21 en JAVA_HOME o PATH.
+Ese archivo utiliza el JAR ya construido y no necesita Maven ni Internet.
+Usa un solo método de arranque a la vez. Puedes detener el servidor con el
+botón rojo de IntelliJ o con Ctrl+C en la ventana del archivo .bat.
+
+4. DEMO CORTA PARA CLASE
+1) En Emitir comprobante, selecciona Cliente demo (DNI), B001 BOLETA,
+   moneda PEN, producto Martillo (S/ 25) y cantidad 2. Elige IGV 18 %.
+2) Pulsa Agregar ítem y luego Emitir comprobante. Debe mostrar S/ 59,00:
+   S/ 50,00 de base más S/ 9,00 de IGV. Ver detalle permite explicarlo.
+3) En la fila del comprobante pulsa Enviar simulado. Muestra el ticket.
+   En el selector comprueba la misma serie y número. Pulsa Ver respuesta
+   simulada para mostrar SIM-OK.
+4) Para ese comprobante elige 2 cuotas y la fecha de hoy. Pulsa Programar
+   cuotas. Registra un pago de S/ 29,50 en EFECTIVO y pulsa Ver cuotas.
+   El resultado esperado es primera cuota PAGADA y segunda PENDIENTE.
+5) Pulsa Resumen de boletas con la fecha de hoy. Si ya ensayaste más de una
+   vez, el reporte incluirá las ventas anteriores. Para repetir la demostración
+   emite una nueva boleta. Cada comprobante admite un solo envío simulado.
+
+Ejemplo exacto del informe: elige Empresa cliente demo (RUC), serie F001
+FACTURA, Martillo a S/ 25 y cantidad 4, con IGV. Base S/ 100, IGV S/ 18,
+total S/ 118. Programa dos cuotas de S/ 59.
+
+5. QUÉ EXPLICAR SI EL DOCENTE PREGUNTA
+Singleton: DatosDemo obtiene la configuración común con getInstance().
+Factory Method: FacturaFactory y BoletaFactory crean el comprobante según
+la serie. ComprobanteFactory verifica que el tipo de serie sea compatible.
+Strategy: IgvGeneral y SinIgv calculan el impuesto por línea mediante
+CalculoImpuesto. El servicio usa el resultado para sumar el total.
+Adapter: OseAdapter traduce el comprobante al identificador que recibe
+OseSimulado. La respuesta registrada es ficticia y de uso académico.
+Recorrido: navegador > FacturacionController > FacturacionServiceImpl >
+repositorio > H2. El paquete model contiene 25 entidades JPA. La clase
+ConfiguracionSistema se cuenta aparte. La aplicación conserva las ventas
+localmente en data/. Las pruebas de Maven usan su propia base en memoria.
+
+6. SI APARECE UN ERROR
+“Port 8080 was already in use”: detén la ejecución anterior o cambia
+server.port a 8081 en src/main/resources/application.properties. Al ejecutar
+desde IntelliJ abre http://localhost:8081. Para usar el .bat con ese cambio,
+vuelve a ejecutar verify para reconstruir el JAR.
+“release version 21 not supported”: selecciona JDK 21 tanto en Project SDK
+como en el Runner de Maven. Repite verify.
+“Could not resolve dependencies”: comprueba Internet, desactiva el modo
+offline del panel Maven y vuelve a cargar el proyecto antes de ejecutar verify.
+Si no tienes mvn en la terminal, usa Lifecycle > verify en IntelliJ.

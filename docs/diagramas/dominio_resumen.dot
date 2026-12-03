@@ -1,0 +1,8 @@
+digraph G { rankdir=TB; graph [bgcolor=white, nodesep=.25, ranksep=.65]; node [shape=record,fontname="DejaVu Sans",fontsize=13,style=filled,fillcolor="#F2F6FA",color="#50677B"]; edge [color="#657D8C"];
+m0 [label="{Gestión empresarial|EmpresaEmisora\lSucursal\lUsuario\lRol\lPermiso\l}"];
+m1 [label="{Gestión comercial|ClienteReceptor\lProducto\lCategoriaProducto\lUnidadMedida\lTipoDocumento\l}"];
+m2 [label="{Facturación|ComprobantePago\lDetalleImpuesto\lSerieComprobante\lMoneda\lTipoImpuesto\l}"];
+m3 [label="{Pagos y operaciones|Pago\lMetodoPago\lNotaCredito\lMotivoNotaCredito\lCuotaPago\l}"];
+m4 [label="{Control y reportes|ResumenDiario\lDeclaracionContable\lEnvioComprobante\lEventoBitacora\lRespuestaSunat\l}"];
+m0 -> m2; m1 -> m2; m2 -> m3; m2 -> m4; {rank=same;m0;m1} {rank=same;m3;m4}
+}

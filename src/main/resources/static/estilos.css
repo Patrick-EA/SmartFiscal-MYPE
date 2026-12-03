@@ -1,0 +1,21 @@
+* { box-sizing:border-box}
+body { margin:0; font:15px Arial,sans-serif; color:#182333; background:#f0f3f7}
+header { background:#162738; color:white; padding:24px max(5%,20px); display:flex; justify-content:space-between; align-items:center}
+header strong { font-size:25px}
+header span { background:#b51d35; padding:8px; border-radius:5px}
+main { max-width:1100px; margin:25px auto; padding:0 18px}
+section { background:white; border:1px solid #dbe2ea; border-radius:10px; padding:22px; margin-bottom:16px}
+h2 { margin:0 0 15px; color:#17334b}
+label { display:grid; gap:5px; font-size:13px; color:#526174}
+select,input,button { font:inherit; padding:9px; border:1px solid #bcc7d2; border-radius:5px; min-width:0}
+button { background:#b51d35; color:white; border:0; cursor:pointer; font-weight:bold}
+button.secondary { background:#29465e}
+.fields { display:flex; gap:12px; flex-wrap:wrap; align-items:end}
+.fields label { flex:1; min-width:120px}
+table { width:100%; border-collapse:collapse; margin-top:12px}
+th,td { padding:10px; text-align:left; border-bottom:1px solid #e5e9ef}
+th { color:#4c5e70}
+#msg { white-space:pre-wrap; font-weight:bold; padding:12px; background:#e8eef4; border-radius:5px}
+small { color:#526174}
+.scroll { overflow-x:auto}
+button:disabled { opacity:.5}

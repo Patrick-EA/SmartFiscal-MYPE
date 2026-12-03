@@ -1,0 +1,120 @@
+<!doctype html><html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartFiscal MYPE</title><link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<header><strong>SmartFiscal MYPE</strong><span>ENTORNO SIMULADO</span>
+</header>
+<main>
+<section>
+<h2>Registrar cliente</h2>
+<div class="fields">
+<label>Empresa<select id="empresa"></select>
+</label>
+<label>Documento<select id="tipo"><option>DNI</option><option>RUC</option></select>
+</label>
+<label>Número<input id="doc">
+</label>
+<label>Nombre<input id="nombre">
+</label>
+<label>Editar cliente<select id="editarCliente"><option value="">Nuevo cliente</option></select>
+</label>
+<button id="registrar">Guardar cliente</button>
+</div>
+</section>
+<section>
+<h2>Catálogo de productos</h2>
+<div class="fields">
+<label>Editar producto<select id="editarProducto"><option value="">Nuevo producto</option></select>
+</label>
+<label>Código<input id="codigoProducto">
+</label>
+<label>Descripción<input id="nombreProducto">
+</label>
+<label>Categoría<select id="categoria"></select>
+</label>
+<label>Unidad<select id="unidad"></select>
+</label>
+<label>Precio sin IGV<input type="number" min="0.01" step="0.01" id="precio">
+</label>
+<button id="guardarProducto">Guardar producto</button>
+</div>
+</section>
+<section>
+<h2>Emitir comprobante</h2>
+<div class="fields">
+<label>Cliente<select id="cliente"></select>
+</label>
+<label>Serie<select id="serie"></select>
+</label>
+<label>Moneda<select id="moneda"></select>
+</label>
+</div>
+<div class="fields" style="margin-top:16px">
+<label>Producto<select id="producto"></select>
+</label>
+<label>Cantidad<input id="cantidad" type="number" min="0.01" step="0.01" value="1">
+</label>
+<label>Tratamiento<select id="impuesto"><option value="false">IGV 18% (demo)</option><option value="true">Sin IGV (demo)</option></select>
+</label>
+<button id="agregar" class="secondary">Agregar ítem</button>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th>Producto</th><th>Cantidad</th><th>Impuesto</th><th></th></tr>
+</thead>
+<tbody id="lineas">
+</tbody>
+</table>
+</div>
+<button id="emitir" style="margin-top:12px">Emitir comprobante</button>
+</section>
+<section>
+<h2>Comprobantes registrados</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Comprobante</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Acciones</th></tr>
+</thead>
+<tbody id="ventas">
+</tbody>
+</table>
+</div>
+<div class="fields" style="margin-top:15px">
+<label>Comprobante<select id="venta"></select>
+</label>
+<label>Medio de pago<select id="metodo"></select>
+</label>
+<label>Motivo de ajuste<select id="motivo"></select>
+</label>
+<label>Monto<input type="number" id="monto" min="0.01" step="0.01" value="10">
+</label>
+<button id="pagar">Registrar pago</button>
+<button class="secondary" id="nota">Nota interna</button>
+</div>
+<div class="fields" style="margin-top:15px">
+<label>Número de cuotas<input id="numeroCuotas" type="number" min="1" max="12" value="2">
+</label>
+<label>Primer vencimiento<input id="vencimiento" type="date">
+</label>
+<button id="cuotas">Programar cuotas</button>
+<button class="secondary" id="verCuotas">Ver cuotas</button>
+<button class="secondary" id="verDetalle">Ver detalle</button>
+<button class="secondary" id="verRespuesta">Ver respuesta simulada</button>
+</div>
+</section>
+<section>
+<h2>Reportes internos</h2>
+<div class="fields">
+<label>Fecha<input type="date" id="fecha">
+</label>
+<button id="resumen">Resumen de boletas</button>
+<label>Periodo<input type="month" id="periodo">
+</label>
+<button id="declaracion">IGV bruto</button>
+</div>
+</section>
+<section>
+<h2>Resultado de operación</h2>
+<div id="msg" role="status">Cargando…</div><small>Prototipo académico local: sin validez tributaria, sin autenticación, sin conexión a SUNAT/OSE. Los datos se conservan en el archivo local H2. Los roles y permisos son informativos, sin control de acceso.</small>
+</section>
+</main><script src="/ventas.js"></script>
+</body></html>

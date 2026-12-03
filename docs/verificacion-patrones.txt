@@ -1,0 +1,3 @@
+5 comprobaciones aisladas satisfactorias; sin ejecutar Spring/JPA/H2.
+
+Comprobacion de tipos Java principal con stubs: OK. Sintaxis JavaScript: OK. No equivale a compilacion Maven real.
